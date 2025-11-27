@@ -8,7 +8,7 @@ def create_qdrant_client() -> QdrantClient:
     return client
 
 
-def ensure_collection(client: QdrantClient, name="events", vector_size=1536):
+def ensure_collection(client: QdrantClient, name="events", vector_size=384):
     if not client.collection_exists(name):
         client.create_collection(
             collection_name=name,

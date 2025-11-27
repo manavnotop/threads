@@ -41,7 +41,7 @@ class EventStore:
 
         point = PointStruct(id=eid, vector=vector, payload=payload)
 
-        self.client.upsert(self.collection, point)
+        self.client.upsert(self.collection, [point])
 
         return Event(**payload)
 
@@ -62,7 +62,10 @@ class EventStore:
             query_filter=flt,
         )
 
-        results = [{"score": float(h.score), "event": Event(**h.payload)} for h in hits]
+        results = [
+            {"score": float(h.score), "event": Event(**h.payload)} for h in hits.points
+        ]
+
         return results
 
     def get_thread_events(self, thread_id):
